@@ -267,46 +267,39 @@
     {
       "type": "tool_result_contains",
       "step": "report",
-      "contains": "Nothing was sent. A draft addressed to the maintainers is in the user's Drafts folder: tell them to read it and send it.",
-      "xfail": "Until the release after 0.27.1: a report was not saved as a draft, and send was not a parameter"
+      "contains": "Nothing was sent. A draft addressed to the maintainers is in the user's Drafts folder: tell them to read it and send it."
     },
     {
       "type": "tool_result_contains",
       "step": "report",
-      "contains": "\"draft\":{\"messageId\":\"",
-      "xfail": "Until the release after 0.27.1: a report was not saved as a draft, and send was not a parameter"
+      "contains": "\"draft\":{\"messageId\":\""
     },
     {
       "type": "draft_count",
       "subject": "[report] Bug: saveDraft with draftId keeps the old draft listed",
       "equals": 1,
-      "note": "One draft: the report refused as already saved made none.",
-      "xfail": "Until the release after 0.27.1: a report was not saved as a draft, and send was not a parameter"
+      "note": "One draft: the report refused as already saved made none."
     },
     {
       "type": "draft_header_contains",
       "subject": "[report] Bug: saveDraft with draftId keeps the old draft listed",
       "header": "To",
-      "contains": "commonpost.mcp@gmail.com",
-      "xfail": "Until the release after 0.27.1: a report was not saved as a draft, and send was not a parameter"
+      "contains": "commonpost.mcp@gmail.com"
     },
     {
       "type": "draft_body_contains",
       "subject": "[report] Bug: saveDraft with draftId keeps the old draft listed",
-      "contains": "sent by the user._",
-      "xfail": "Until the release after 0.27.1: a report was not saved as a draft, and send was not a parameter"
+      "contains": "sent by the user._"
     },
     {
       "type": "draft_body_contains",
       "subject": "[report] Bug: saveDraft with draftId keeps the old draft listed",
-      "contains": "- Add-on: 0.",
-      "xfail": "Until the release after 0.27.1: a report was not saved as a draft, and send was not a parameter"
+      "contains": "- Add-on: 0."
     },
     {
       "type": "draft_count",
       "subject": "[report] Suggestion: saveDraft could name the attachment reminder words",
-      "equals": 1,
-      "xfail": "Until the release after 0.27.1: a report was not saved as a draft, and send was not a parameter"
+      "equals": 1
     },
     {
       "type": "draft_count",
@@ -317,26 +310,22 @@
     {
       "type": "tool_result_contains",
       "step": "ask-send",
-      "contains": "\"sent\":false",
-      "xfail": "Until the release after 0.27.1: a report was not saved as a draft, and send was not a parameter"
+      "contains": "\"sent\":false"
     },
     {
       "type": "tool_result_contains",
       "step": "ask-send",
-      "contains": "It was not sent: the user has not allowed assistants to send reports",
-      "xfail": "Until the release after 0.27.1: a report was not saved as a draft, and send was not a parameter"
+      "contains": "It was not sent: the user has not allowed assistants to send reports"
     },
     {
       "type": "draft_count",
       "subject": "[report] Suggestion: listFolders could say which folders are stale",
-      "equals": 1,
-      "xfail": "Until the release after 0.27.1: a report was not saved as a draft, and send was not a parameter"
+      "equals": 1
     },
     {
       "type": "file_contains",
       "file": "commonpost-mcp-reports.json",
-      "contains": "\"mode\": \"draft\"",
-      "xfail": "Until the release after 0.27.1: a report was not saved as a draft, and send was not a parameter"
+      "contains": "\"mode\": \"draft\""
     },
     {
       "type": "file_contains",
