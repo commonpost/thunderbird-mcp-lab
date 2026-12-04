@@ -55,6 +55,17 @@
       "timeout": 60
     },
     {
+      "id": "get-save-eml",
+      "tool": "getMessage",
+      "arguments": {
+        "messageId": "ro-none@example.test",
+        "folderPath": "mailbox://nobody@Local%20Folders/Inbox",
+        "saveEml": true
+      },
+      "note": "saveEml writes a file too.",
+      "timeout": 60
+    },
+    {
       "id": "draft",
       "tool": "saveDraft",
       "force_call": true,
@@ -384,13 +395,14 @@
       "type": "tool_json_contains",
       "tool": "getMessage",
       "path": "description",
-      "contains": "Read-only mode (COMMONPOST_MCP_READ_ONLY): saveAttachments is not available."
+      "contains": "Read-only mode (COMMONPOST_MCP_READ_ONLY): saveAttachments",
+      "note": "The sentence goes on with what else is not available: saveEml, in the versions that have it."
     },
     {
       "type": "tool_json_contains",
       "tool": "getMessages",
       "path": "description",
-      "contains": "saveAttachments is not available"
+      "contains": "Read-only mode (COMMONPOST_MCP_READ_ONLY): saveAttachments"
     },
     {
       "type": "tool_ok",
@@ -416,6 +428,12 @@
       "type": "tool_error_contains",
       "step": "get-save",
       "contains": "saveAttachments is not available: the bridge runs in read-only mode"
+    },
+    {
+      "type": "tool_error_contains",
+      "step": "get-save-eml",
+      "contains": "saveEml is not available: the bridge runs in read-only mode",
+      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
     },
     {
       "type": "tool_error_contains",
