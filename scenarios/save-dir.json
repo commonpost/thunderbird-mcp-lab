@@ -177,115 +177,97 @@
       "type": "tool_result_contains",
       "step": "save",
       "contains": "\"filePath\":\"/tmp/lab-saved/Client A/Devis été 2026 (rév A).txt\"",
-      "note": "The original name, accents and parentheses kept.",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "note": "The original name, accents and parentheses kept."
     },
     {
       "type": "tool_result_contains",
       "step": "save",
-      "contains": "\"emlPath\":\"/tmp/lab-saved/Client A/2026-01-01 1000 Alice Example - Save lab [sd-1].eml\"",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "\"emlPath\":\"/tmp/lab-saved/Client A/2026-01-01 1000 Alice Example - Save lab [sd-1].eml\""
     },
     {
       "type": "tool_result_contains",
       "step": "save",
-      "contains": "\"emlBytes\":",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "\"emlBytes\":"
     },
     {
       "type": "tool_result_contains",
       "step": "skip",
       "contains": "\"filePath\":\"/tmp/lab-saved/Client A/Devis été 2026 (rév A).txt\"",
-      "note": "The file of the first save is there: skip finds it.",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "note": "The file of the first save is there: skip finds it."
     },
     {
       "type": "tool_result_contains",
       "step": "skip",
-      "contains": "\"skipped\":true",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "\"skipped\":true"
     },
     {
       "type": "tool_result_contains",
       "step": "skip",
-      "contains": "\"emlSkipped\":true",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "\"emlSkipped\":true"
     },
     {
       "type": "tool_result_contains",
       "step": "rename",
       "contains": "\"filePath\":\"/tmp/lab-saved/Client A/Devis été 2026 (rév A)-1.txt\"",
-      "note": "Never overwritten; a trailing separator changes nothing.",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "note": "Never overwritten; a trailing separator changes nothing."
     },
     {
       "type": "tool_result_contains",
       "step": "rename",
-      "contains": "\"emlPath\":\"/tmp/lab-saved/Client A/2026-01-01 1000 Alice Example - Save lab [sd-1]-1.eml\"",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "\"emlPath\":\"/tmp/lab-saved/Client A/2026-01-01 1000 Alice Example - Save lab [sd-1]-1.eml\""
     },
     {
       "type": "tool_result_contains",
       "step": "listed-itself",
-      "contains": "\"emlPath\":\"/tmp/lab-saved/2026-01-01 1000 Alice Example - Save lab [sd-1].eml\"",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "\"emlPath\":\"/tmp/lab-saved/2026-01-01 1000 Alice Example - Save lab [sd-1].eml\""
     },
     {
       "type": "tool_error_contains",
       "step": "outside",
-      "contains": "saveDir is outside the folders the user lets assistants save in: /tmp/lab-saved.",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "saveDir is outside the folders the user lets assistants save in: /tmp/lab-saved."
     },
     {
       "type": "tool_error_contains",
       "step": "same-start",
       "contains": "saveDir is outside the folders",
-      "note": "A name that only starts like a listed folder is another folder.",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "note": "A name that only starts like a listed folder is another folder."
     },
     {
       "type": "tool_error_contains",
       "step": "dotdot",
-      "contains": "saveDir must not contain \\\".\\\" or \\\"..\\\" segments",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "saveDir must not contain \\\".\\\" or \\\"..\\\" segments"
     },
     {
       "type": "tool_error_contains",
       "step": "nothing-to-save",
-      "contains": "saveDir says where to save: also set saveAttachments and/or saveEml",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "saveDir says where to save: also set saveAttachments and/or saveEml"
     },
     {
       "type": "tool_error_contains",
       "step": "bad-ifexists",
-      "contains": "Parameter 'ifExists' must be one of",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "Parameter 'ifExists' must be one of"
     },
     {
       "type": "tool_result_contains",
       "step": "several",
-      "contains": "\"filePath\":\"/tmp/lab-saved/Several/Devis été 2026 (rév A).txt\"",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "\"filePath\":\"/tmp/lab-saved/Several/Devis été 2026 (rév A).txt\""
     },
     {
       "type": "tool_result_contains",
       "step": "several",
-      "contains": "\"emlPath\":\"/tmp/lab-saved/Several/2026-01-01 1000 Alice Example - Save lab [sd-1].eml\"",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "\"emlPath\":\"/tmp/lab-saved/Several/2026-01-01 1000 Alice Example - Save lab [sd-1].eml\""
     },
     {
       "type": "tool_result_contains",
       "step": "temp",
       "contains": "\"emlPath\":\"/tmp/commonpost-mcp/sd_1_example_com/2026-01-01 1000 Alice Example - Save lab [sd-1].eml\"",
-      "note": "Without saveDir: the temp export folder.",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "note": "Without saveDir: the temp export folder."
     },
     {
       "type": "tool_error_contains",
       "step": "probe-outside",
       "contains": "saveDir is outside the folders",
-      "note": "Still refused: the refused call of step outside wrote nothing there to skip.",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "note": "Still refused: the refused call of step outside wrote nothing there to skip."
     }
   ]
 }

@@ -53,20 +53,17 @@
     {
       "type": "tool_error_contains",
       "step": "refused",
-      "contains": "saveDir is not available: the user has not listed a folder where assistants may save",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "saveDir is not available: the user has not listed a folder where assistants may save"
     },
     {
       "type": "tool_error_contains",
       "step": "refused",
-      "contains": "Options > Saved files",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "Options > Saved files"
     },
     {
       "type": "tool_error_contains",
       "step": "refused-eml",
-      "contains": "saveDir is not available",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "saveDir is not available"
     },
     {
       "type": "tool_result_contains",

@@ -432,8 +432,7 @@
     {
       "type": "tool_error_contains",
       "step": "get-save-eml",
-      "contains": "saveEml is not available: the bridge runs in read-only mode",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "saveEml is not available: the bridge runs in read-only mode"
     },
     {
       "type": "tool_error_contains",
