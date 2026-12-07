@@ -14,6 +14,21 @@
   ],
   "steps": [
     {
+      "id": "index-trigger",
+      "tool": "applyFilters",
+      "timeout": 30,
+      "arguments": {
+        "accountId": "account2",
+        "folderPath": "mailbox://lab@127.0.0.1/Inbox"
+      },
+      "retry": {
+        "attempts": 10,
+        "delay": 2
+      },
+      "wait_after": 3,
+      "note": "Seeded mbox files have no .msf summary; running the (empty) filter list over the folder makes Thunderbird parse it."
+    },
+    {
       "id": "refused",
       "tool": "getMessage",
       "timeout": 60,
@@ -53,20 +68,17 @@
     {
       "type": "tool_error_contains",
       "step": "refused",
-      "contains": "saveDir is not available: the user has not listed a folder where assistants may save",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "saveDir is not available: the user has not listed a folder where assistants may save"
     },
     {
       "type": "tool_error_contains",
       "step": "refused",
-      "contains": "Options > Saved files",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "Options > Saved files"
     },
     {
       "type": "tool_error_contains",
       "step": "refused-eml",
-      "contains": "saveDir is not available",
-      "xfail": "Until the release after 0.27.2: saveDir, saveEml and ifExists did not exist"
+      "contains": "saveDir is not available"
     },
     {
       "type": "tool_result_contains",
