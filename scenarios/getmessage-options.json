@@ -1,6 +1,6 @@
 {
  "name": "getmessage-options",
- "description": "getMessage options on seeded POP3 messages. Paging of a long body (maxBodyChars, bodyOffset, a limit above the maximum), the three body formats of an HTML message (hidden elements are removed and counted in bodyNote) and of a multipart/alternative one, rawSource as text and as base64 (pages on 4-character groups), inline images of a multipart/related part with includeInlineImages (included, skipped for an unsupported type, an RFC 2231 name read in the raw message) and without it, saveAttachments (files in the temporary directory, two attachments of one name, an image of a multipart/related part) with the saved files attached again to a draft and compared byte for byte, a message that only has an attachment, a message with no Subject (rawSource too) and an attachment with no name, empty plain and HTML bodies, an encrypted message (content withheld, also when it has no From or To; its reply and forward are refused), odd attachments (undecodable base64, empty, a detached attachment that is only a link, an attached message) with the forward refused for the link. Errors: unknown message, unknown folder, arguments out of range. Not reached: a raw source that is not valid UTF-8 (the seeded files are UTF-8), the recovery of an attachment from the raw message after a wrong size, failures of the temporary directory, an image over the base64 limit. Nothing is sent.",
+ "description": "getMessage options on seeded POP3 messages. Paging of a long body (maxBodyChars, bodyOffset, a limit above the maximum), the three body formats of an HTML message (hidden elements are removed and counted in bodyNote) and of a multipart/alternative one, rawSource as text and as base64 (pages on 4-character groups), inline images of a multipart/related part with includeInlineImages (included, skipped for an unsupported type, an RFC 2231 name read in the raw message) and without it, saveAttachments (files in the temporary directory, two attachments of one name, an image of a multipart/related part) with the saved files attached again to a draft and compared byte for byte, a message that only has an attachment, a message with no Subject (rawSource too) and an attachment with no name, empty plain and HTML bodies, an encrypted message (content withheld, also when it has no From or To; its reply and forward are refused), odd attachments (undecodable base64, empty, a detached attachment that is only a link, an attached message) with the forward refused for the link. A photo pasted in the text (multipart/related, inline with a Content-ID) is listed in attachments and saved without includeInlineImages. Errors: unknown message, unknown folder, arguments out of range. Not reached: a raw source that is not valid UTF-8 (the seeded files are UTF-8), the recovery of an attachment from the raw message after a wrong size, failures of the temporary directory, an image over the base64 limit. Nothing is sent.",
  "prefs": {
   "mail.server.server2.directory-rel": "[ProfD]Mail/127.0.0.1"
  },
@@ -25,7 +25,8 @@
     "From: Alice Example <alice@example.com>\nTo: Lab User <lab@example.test>\nMessage-ID: <go-nosubject@example.com>\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\n\nA message with neither Subject nor Date.\n",
     "Message-ID: <go-enc-bare@example.com>\nMIME-Version: 1.0\nContent-Type: multipart/encrypted; protocol=\"application/pgp-encrypted\"; boundary=\"enc\"\n\n--enc\nContent-Type: application/pgp-encrypted\n\nVersion: 1\n\n--enc\nContent-Type: application/octet-stream; name=\"encrypted.asc\"\n\n-----BEGIN PGP MESSAGE-----\n\nhQEMA0000000000000\n=abcd\n-----END PGP MESSAGE-----\n\n--enc--\n",
     "From: Alice Example <alice@example.com>\nTo: Lab User <lab@example.test>\nSubject: GO noname [go-noname]\nDate: Thu, 01 Jan 2026 10:00:00 +0000\nMessage-ID: <go-noname@example.com>\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"nn\"\n\n--nn\nContent-Type: text/plain; charset=UTF-8\n\nOne attachment without a name.\n\n--nn\nContent-Type: application/octet-stream\nContent-Disposition: attachment\nContent-Transfer-Encoding: base64\n\nYW5vbnltb3VzIGF0dGFjaG1lbnQgYnl0ZXMK\n\n--nn--\n",
-    "From: Alice Example <alice@example.com>\nTo: Lab User <lab@example.test>\nSubject: GO odd [go-odd]\nDate: Thu, 01 Jan 2026 10:00:00 +0000\nMessage-ID: <go-odd@example.com>\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"od\"\n\n--od\nContent-Type: text/plain; charset=UTF-8\n\nOdd attachments below.\n\n--od\nContent-Type: application/octet-stream; name=\"garbage64.dat\"\nContent-Disposition: attachment; filename=\"garbage64.dat\"\nContent-Transfer-Encoding: base64\n\n!!!!####$$$$\n\n--od\nContent-Type: application/octet-stream; name=\"empty.dat\"\nContent-Disposition: attachment; filename=\"empty.dat\"\nContent-Transfer-Encoding: base64\n\n\n--od\nContent-Type: message/rfc822; name=\"inner.eml\"\nContent-Disposition: attachment; filename=\"inner.eml\"\n\nFrom: Inner Sender <inner@example.com>\nTo: Someone <someone@example.com>\nSubject: Inner message\nMessage-ID: <inner@example.com>\nDate: Thu, 01 Jan 2026 09:00:00 +0000\nContent-Type: text/plain; charset=UTF-8\n\nInner body text.\n\n--od\nContent-Type: text/plain; name=\"detached.txt\"\nContent-Disposition: attachment; filename=\"detached.txt\"\nX-Mozilla-External-Attachment-URL: file:///etc/hostname\nX-Mozilla-Altered: AttachmentDetached; date=\"Thu Jan 01 10:00:00 2026\"\n\nYou deleted an attachment from this message. The original MIME headers for the attachment were:\nContent-Type: text/plain; name=\"detached.txt\"\n\n--od--\n"
+    "From: Alice Example <alice@example.com>\nTo: Lab User <lab@example.test>\nSubject: GO odd [go-odd]\nDate: Thu, 01 Jan 2026 10:00:00 +0000\nMessage-ID: <go-odd@example.com>\nMIME-Version: 1.0\nContent-Type: multipart/mixed; boundary=\"od\"\n\n--od\nContent-Type: text/plain; charset=UTF-8\n\nOdd attachments below.\n\n--od\nContent-Type: application/octet-stream; name=\"garbage64.dat\"\nContent-Disposition: attachment; filename=\"garbage64.dat\"\nContent-Transfer-Encoding: base64\n\n!!!!####$$$$\n\n--od\nContent-Type: application/octet-stream; name=\"empty.dat\"\nContent-Disposition: attachment; filename=\"empty.dat\"\nContent-Transfer-Encoding: base64\n\n\n--od\nContent-Type: message/rfc822; name=\"inner.eml\"\nContent-Disposition: attachment; filename=\"inner.eml\"\n\nFrom: Inner Sender <inner@example.com>\nTo: Someone <someone@example.com>\nSubject: Inner message\nMessage-ID: <inner@example.com>\nDate: Thu, 01 Jan 2026 09:00:00 +0000\nContent-Type: text/plain; charset=UTF-8\n\nInner body text.\n\n--od\nContent-Type: text/plain; name=\"detached.txt\"\nContent-Disposition: attachment; filename=\"detached.txt\"\nX-Mozilla-External-Attachment-URL: file:///etc/hostname\nX-Mozilla-Altered: AttachmentDetached; date=\"Thu Jan 01 10:00:00 2026\"\n\nYou deleted an attachment from this message. The original MIME headers for the attachment were:\nContent-Type: text/plain; name=\"detached.txt\"\n\n--od--\n",
+    "From: Alice Example <alice@example.com>\nTo: Lab User <lab@example.test>\nSubject: GO pasted [go-pasted]\nDate: Thu, 01 Jan 2026 10:00:00 +0000\nMessage-ID: <go-pasted@example.com>\nMIME-Version: 1.0\nContent-Type: multipart/related; boundary=\"rel-b\"; type=\"multipart/alternative\"\n\n--rel-b\nContent-Type: multipart/alternative; boundary=\"alt-b\"\n\n--alt-b\nContent-Type: text/plain; charset=UTF-8\n\nHere it is.\n[image1.jpeg]\n\n--alt-b\nContent-Type: text/html; charset=UTF-8\n\n<html><body><p>Here it is.</p><img src=\"cid:mf_ABC/L0/001\"></body></html>\n\n--alt-b--\n\n--rel-b\nContent-Type: image/jpeg; name=\"image1.jpeg\"\nContent-Disposition: inline; filename=\"image1.jpeg\"; size=68\nContent-ID: <mf_ABC/L0/001>\nContent-Transfer-Encoding: base64\n\niVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==\n\n--rel-b--\n"
    ]
   }
  ],
@@ -204,6 +205,28 @@
     "bodyOffset": 202
    },
    "note": "Base64 pages start and end on 4-character groups: offset 202 starts at 200, 203 characters become 200."
+  },
+  {
+   "id": "pasted-default",
+   "tool": "getMessage",
+   "timeout": 60,
+   "arguments": {
+    "messageId": "go-pasted@example.com",
+    "folderPath": "mailbox://lab@127.0.0.1/Inbox",
+    "bodyFormat": "text"
+   },
+   "note": "A photo pasted in the text, as a phone sends it: multipart/related holding the two bodies and an image disposed inline with a Content-ID."
+  },
+  {
+   "id": "pasted-save",
+   "tool": "getMessage",
+   "timeout": 60,
+   "arguments": {
+    "messageId": "go-pasted@example.com",
+    "folderPath": "mailbox://lab@127.0.0.1/Inbox",
+    "bodyFormat": "text",
+    "saveAttachments": true
+   }
   },
   {
    "id": "inline-default",
@@ -943,6 +966,45 @@
    "type": "tool_result_contains",
    "step": "raw-b64-aligned",
    "contains": "IDxnby1hbHRAZXhhbXBsZS5jb20+DQpNSU1FLVZlcnNpb246IDEuMA0KQ29udGVudC1UeXBlOiBtdWx0aXBhcnQvYWx0ZXJuYXRpdmU7IGJvdW5kYXJ5PSJhbHQtYiINCg0KLS1hbHQtYg0KQ29udGVudC1UeXBlOiB0ZXh0L3BsYWluOyBjaGFyc2V0PVVURi04DQoN"
+  },
+  {
+   "type": "tool_ok",
+   "step": "pasted-default"
+  },
+  {
+   "type": "tool_result_contains",
+   "step": "pasted-default",
+   "contains": "\"attachments\":[{\"name\":\"image1.jpeg\",\"contentType\":\"image/jpeg\"",
+   "xfail": "Until the release after 0.28.1: an image shown in the text was listed only with includeInlineImages"
+  },
+  {
+   "type": "tool_result_contains",
+   "step": "pasted-default",
+   "contains": "\"isInline\":true",
+   "xfail": "Until the release after 0.28.1: an image shown in the text was listed only with includeInlineImages"
+  },
+  {
+   "type": "tool_result_contains",
+   "step": "pasted-default",
+   "contains": "inlineImageContent",
+   "present": false,
+   "note": "The content of the image stays opt-in."
+  },
+  {
+   "type": "tool_result_contains",
+   "step": "pasted-default",
+   "contains": "mcpImage",
+   "present": false
+  },
+  {
+   "type": "tool_ok",
+   "step": "pasted-save"
+  },
+  {
+   "type": "tool_result_contains",
+   "step": "pasted-save",
+   "contains": "\"filePath\":\"/tmp/commonpost-mcp/go_pasted_example_com/image1.jpeg\"",
+   "xfail": "Until the release after 0.28.1: an image shown in the text was listed only with includeInlineImages"
   },
   {
    "type": "tool_ok",
