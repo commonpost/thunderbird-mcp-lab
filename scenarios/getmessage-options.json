@@ -974,14 +974,12 @@
   {
    "type": "tool_result_contains",
    "step": "pasted-default",
-   "contains": "\"attachments\":[{\"name\":\"image1.jpeg\",\"contentType\":\"image/jpeg\"",
-   "xfail": "Until the release after 0.28.1: an image shown in the text was listed only with includeInlineImages"
+   "contains": "\"attachments\":[{\"name\":\"image1.jpeg\",\"contentType\":\"image/jpeg\""
   },
   {
    "type": "tool_result_contains",
    "step": "pasted-default",
-   "contains": "\"isInline\":true",
-   "xfail": "Until the release after 0.28.1: an image shown in the text was listed only with includeInlineImages"
+   "contains": "\"isInline\":true"
   },
   {
    "type": "tool_result_contains",
@@ -1003,8 +1001,7 @@
   {
    "type": "tool_result_contains",
    "step": "pasted-save",
-   "contains": "\"filePath\":\"/tmp/commonpost-mcp/go_pasted_example_com/image1.jpeg\"",
-   "xfail": "Until the release after 0.28.1: an image shown in the text was listed only with includeInlineImages"
+   "contains": "\"filePath\":\"/tmp/commonpost-mcp/go_pasted_example_com/image1.jpeg\""
   },
   {
    "type": "tool_ok",
