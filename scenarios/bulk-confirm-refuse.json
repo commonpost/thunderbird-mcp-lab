@@ -181,57 +181,48 @@
   {
    "type": "tool_result_contains",
    "step": "bulk",
-   "contains": "pending_user_confirmation",
-   "xfail": "Until the release after 0.28.1: bulk moves and deletions were not confirmed"
+   "contains": "pending_user_confirmation"
   },
   {
    "type": "tool_result_contains",
    "step": "bulk",
-   "contains": "\"messageCount\":3",
-   "xfail": "Until the release after 0.28.1: bulk moves and deletions were not confirmed"
+   "contains": "\"messageCount\":3"
   },
   {
    "type": "tool_result_contains",
    "step": "bulk",
-   "contains": "\"destination\":\"Trash mailbox://lab@127.0.0.1/Trash\"",
-   "xfail": "Until the release after 0.28.1: bulk moves and deletions were not confirmed"
+   "contains": "\"destination\":\"Trash mailbox://lab@127.0.0.1/Trash\""
   },
   {
    "type": "tool_result_contains",
    "step": "inbox-pending",
    "contains": "\"count\":3",
-   "xfail": "Until the release after 0.28.1: bulk moves and deletions were not confirmed",
    "note": "Nothing moved while the dialog is open."
   },
   {
    "type": "tool_error_contains",
    "step": "second",
-   "contains": "only one at a time",
-   "xfail": "Until the release after 0.28.1: bulk moves and deletions were not confirmed"
+   "contains": "only one at a time"
   },
   {
    "type": "tool_result_contains",
    "step": "keys",
-   "contains": "\"closed\": true",
-   "xfail": "Until the release after 0.28.1: bulk moves and deletions were not confirmed"
+   "contains": "\"closed\": true"
   },
   {
    "type": "tool_result_contains",
    "step": "state",
-   "contains": "\"status\":\"refused\"",
-   "xfail": "Until the release after 0.28.1: bulk moves and deletions were not confirmed"
+   "contains": "\"status\":\"refused\""
   },
   {
    "type": "tool_result_contains",
    "step": "inbox-after",
-   "contains": "\"count\":3",
-   "xfail": "Until the release after 0.28.1: bulk moves and deletions were not confirmed"
+   "contains": "\"count\":3"
   },
   {
    "type": "tool_result_contains",
    "step": "trash-after",
-   "contains": "\"count\":2",
-   "xfail": "Until the release after 0.28.1: bulk moves and deletions were not confirmed"
+   "contains": "\"count\":2"
   },
   {
    "type": "mailpit_total",
