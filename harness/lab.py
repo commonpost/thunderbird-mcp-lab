@@ -389,12 +389,14 @@ def load_scenario(raw):
         raise ValueError("seed: at most 5 MB")
     if "imap" in sc:
         im = sc["imap"]
-        folders = im.get("folders") if isinstance(im, dict) and set(im) in ({"folders"}, {"folders", "all_mail"}) \
+        folders = im.get("folders") if isinstance(im, dict) and {"folders"} <= set(im) <= {"folders", "all_mail", "quota"} \
             else None
         if not isinstance(folders, dict) or not 1 <= len(folders) <= 10:
             raise ValueError("imap: {\"folders\": {1 to 10 folder names: [raw messages]}}")
         if im.get("all_mail", True) is not True:
             raise ValueError("imap: all_mail is true, or absent")
+        if "quota" in im and not (isinstance(im["quota"], str) and re.fullmatch(r"[1-9][0-9]{0,5}[kM]", im["quota"])):
+            raise ValueError("imap: quota is a size such as \"1M\" or \"512k\"")
         if "all_mail" in im and any(name.lower() == IMAP_VIRTUAL.lower() for name in folders):
             raise ValueError("imap: with all_mail, no folder can be named %r" % IMAP_VIRTUAL)
         total = 0
@@ -1081,6 +1083,11 @@ def start_imap(im):
                     "namespace inbox {\n  inbox = yes\n  separator = /\n}\n"
                     "namespace virtual {\n  prefix = %s/\n  separator = /\n  mail_driver = virtual\n  mail_path = %s\n"
                     "  mailbox %s {\n    special_use = \\All\n  }\n}\n" % (IMAP_VIRTUAL, virtual, IMAP_ALL_MAIL))
+        if im.get("quota"):
+            # A storage limit on the whole account, as a hosting provider sets one: the quota plugin, counted by
+            # Dovecot itself, and the IMAP QUOTA extension (RFC 2087) that lets a client read it.
+            f.write("mail_plugins {\n  quota = yes\n}\nprotocol imap {\n  mail_plugins {\n    imap_quota = yes\n  }\n}\n"
+                    "quota \"User quota\" {\n  storage_size = %s\n}\n" % im["quota"])
     env = {"USER": IMAP_USER, "HOME": home, "PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "TZ": "UTC"}
     start("imap", ["socat", "TCP-LISTEN:%d,bind=127.0.0.1,reuseaddr,fork" % IMAP_PORT,
                    "EXEC:%s -c %s" % (IMAP_BIN, conf)], env=env)

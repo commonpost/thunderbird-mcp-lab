@@ -56,6 +56,10 @@ container before Thunderbird:
   in it only when it updates it. No folder of the scenario can then be named `Virtual`. With several connections to
   the server Thunderbird may keep watching the view; `"mail.server.server3.max_cached_connections": 1` in `prefs`
   makes it leave the view when it works in another folder (see `scenarios/imap-all-mail-view.json`).
+- `"quota": "1M"` (optional, next to `folders`) puts a storage limit on the whole account, as a hosting provider sets
+  one: Dovecot's `quota` plugin, under the quota root `User quota`, and the IMAP QUOTA extension (RFC 2087) that lets
+  Thunderbird read it. The value is a size, 1 to 6 digits followed by `k` or `M`. Thunderbird learns the quota of a
+  folder when it opens it (see `scenarios/imap-quota.json`).
 - These preferences are written before the scenario's own `prefs`, which can change any of them. To keep the drafts on
   the server: `"prefs": {"mail.identity.id3.draft_folder": "imap://tblab@127.0.0.1/Drafts"}`. The `draft_*` checks and
   `draft_subject` read the mbox files of the profile and do not see such drafts: check them through a tool instead,
