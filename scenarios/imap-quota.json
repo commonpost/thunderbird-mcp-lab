@@ -1,0 +1,154 @@
+{
+  "name": "imap-quota",
+  "description": "The lab's IMAP account with a storage limit of 1 MiB on the whole account (imap.quota: Dovecot's quota plugin and the IMAP QUOTA extension, RFC 2087), as a hosting provider sets one. listFolders returns it for a folder Thunderbird has opened, as the Quota tab of Folder Properties shows it: the quota root, STORAGE, usage and limit in KiB and a percentage. A folder Thunderbird has not opened yet carries no quota; after listFolders with refresh, which opens it, it does. The table format has no quota column, and a local folder has no quota. Not covered: a server without QUOTA, a MESSAGE limit, several quota roots, a mailbox near or over its limit, the values of a real provider.",
+  "imap": {
+    "quota": "1M",
+    "folders": {
+      "INBOX": [
+        "From: Alice Example <alice@example.com>\nTo: Lab User <lab@example.test>\nSubject: quota inbox\nDate: Thu, 01 Jan 2026 09:00:00 +0000\nMessage-ID: <quota-inbox@example.com>\nMIME-Version: 1.0\nContent-Transfer-Encoding: 8bit\nContent-Type: text/plain; charset=UTF-8\n\nA line of an ordinary message. A line of an ordinary message. A line of an ordinary message. A line of an ordinary message. A line of an ordinary message. A line of an ordinary message. A line of an ordinary message. A line of an ordinary message. \n"
+      ],
+      "Archive": [
+        "From: Alice Example <alice@example.com>\nTo: Lab User <lab@example.test>\nSubject: quota archive\nDate: Thu, 01 Jan 2026 09:00:00 +0000\nMessage-ID: <quota-archive@example.com>\nMIME-Version: 1.0\nContent-Transfer-Encoding: 8bit\nContent-Type: text/plain; charset=UTF-8\n\nA line of an ordinary message. A line of an ordinary message. A line of an ordinary message. A line of an ordinary message. A line of an ordinary message. A line of an ordinary message. A line of an ordinary message. A line of an ordinary message. \n"
+      ]
+    }
+  },
+  "steps": [
+    {
+      "id": "accounts",
+      "tool": "listAccounts",
+      "timeout": 30,
+      "arguments": {},
+      "wait_after": 10,
+      "note": "Thunderbird logs in to the IMAP server at startup and lists its folders: give it time."
+    },
+    {
+      "id": "archive-unopened",
+      "tool": "listFolders",
+      "timeout": 60,
+      "arguments": {
+        "folderPath": "imap://tblab@127.0.0.1/Archive"
+      },
+      "note": "Nothing has opened this folder since Thunderbird started."
+    },
+    {
+      "id": "inbox",
+      "tool": "listFolders",
+      "timeout": 60,
+      "arguments": {
+        "folderPath": "imap://tblab@127.0.0.1/INBOX",
+        "refresh": true
+      },
+      "retry": {
+        "attempts": 6,
+        "delay": 5
+      },
+      "wait_after": 3
+    },
+    {
+      "id": "archive-opened",
+      "tool": "listFolders",
+      "timeout": 60,
+      "arguments": {
+        "folderPath": "imap://tblab@127.0.0.1/Archive",
+        "refresh": true
+      },
+      "retry": {
+        "attempts": 6,
+        "delay": 5
+      },
+      "wait_after": 3
+    },
+    {
+      "id": "account",
+      "tool": "listFolders",
+      "timeout": 60,
+      "arguments": {
+        "accountId": "account3"
+      }
+    },
+    {
+      "id": "table",
+      "tool": "listFolders",
+      "timeout": 60,
+      "arguments": {
+        "accountId": "account3",
+        "format": "table"
+      }
+    },
+    {
+      "id": "local",
+      "tool": "listFolders",
+      "timeout": 60,
+      "arguments": {
+        "accountId": "account1"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "type": "tool_ok",
+      "step": "archive-unopened"
+    },
+    {
+      "type": "tool_result_contains",
+      "step": "archive-unopened",
+      "contains": "\"quota\"",
+      "present": false,
+      "note": "Thunderbird holds no quota for a folder it has not opened."
+    },
+    {
+      "type": "tool_result_contains",
+      "step": "inbox",
+      "contains": "\"quota\":[{\"root\":\"User quota\",\"resource\":\"STORAGE\"",
+      "xfail": "Until the release after 0.29.0: listFolders returns the IMAP quota of a folder."
+    },
+    {
+      "type": "tool_result_contains",
+      "step": "inbox",
+      "contains": "\"limit\":1024,\"unit\":\"KiB\",\"percent\":0",
+      "xfail": "Until the release after 0.29.0: listFolders returns the IMAP quota of a folder.",
+      "note": "1 MiB is 1024 KiB; two short messages are well under 1 % of it."
+    },
+    {
+      "type": "tool_result_contains",
+      "step": "archive-opened",
+      "contains": "\"totalMessages\":1"
+    },
+    {
+      "type": "tool_result_contains",
+      "step": "archive-opened",
+      "contains": "\"quota\":[{\"root\":\"User quota\",\"resource\":\"STORAGE\"",
+      "xfail": "Until the release after 0.29.0: listFolders returns the IMAP quota of a folder.",
+      "note": "refresh opened the folder: Thunderbird asked the server for its quota."
+    },
+    {
+      "type": "tool_result_count",
+      "step": "account",
+      "contains": "\"quota\":[{\"root\":\"User quota\",\"resource\":\"STORAGE\"",
+      "equals": 2,
+      "xfail": "Until the release after 0.29.0: listFolders returns the IMAP quota of a folder.",
+      "note": "Inbox and Archive, not Trash, which nothing opened: one quota root covers the account and repeats on its folders."
+    },
+    {
+      "type": "tool_ok",
+      "step": "table"
+    },
+    {
+      "type": "tool_result_contains",
+      "step": "table",
+      "contains": "quota",
+      "present": false,
+      "note": "The table keeps its columns."
+    },
+    {
+      "type": "tool_ok",
+      "step": "local"
+    },
+    {
+      "type": "tool_result_contains",
+      "step": "local",
+      "contains": "\"quota\"",
+      "present": false
+    }
+  ]
+}

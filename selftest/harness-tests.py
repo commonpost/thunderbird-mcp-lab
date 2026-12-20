@@ -631,6 +631,16 @@ class ScenarioTests(LabCase):
         # Without all_mail the name is an ordinary one
         lab.load_scenario(json.dumps(dict(SCENARIO, imap={"folders": {"Virtual": []}})))
 
+    def test_load_scenario_accepts_a_quota_that_is_a_size_and_nothing_else(self):
+        for value in ("1M", "512k", "999999M"):
+            with self.subTest(value=value):
+                sc = lab.load_scenario(json.dumps(dict(SCENARIO, imap={"folders": {"INBOX": []}, "quota": value})))
+                self.assertEqual(sc["imap"]["quota"], value)
+        lab.load_scenario(json.dumps(dict(SCENARIO, imap={"folders": {"INBOX": []}, "quota": "1M", "all_mail": True})))
+        for value in (None, True, 1024, "", "0M", "1G", "1 M", "1M\n}", "1234567k", "M"):
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "^imap: quota is a size such as"):
+                lab.load_scenario(json.dumps(dict(SCENARIO, imap={"folders": {"INBOX": []}, "quota": value})))
+
     def test_load_scenario_refuses_an_imap_key_of_another_shape(self):
         for imap in (None, [], "INBOX", {}, {"folders": {}}, {"folders": []}, {"folders": {"INBOX": []}, "port": 1},
                      {"folder": {"INBOX": []}}, {"folders": {"f%d" % n: [] for n in range(11)}}):
@@ -1479,6 +1489,21 @@ class ServiceTests(LabCase):
         # Only the folders of the scenario are counted: the view is not one of them
         asked.assert_called_once_with(["INBOX", "Drafts"])
         self.assertEqual(lab.R["phases"]["imap"]["all_mail"], "Virtual/All")
+
+    def test_start_imap_with_quota_adds_the_quota_plugin_and_the_imap_extension(self):
+        _, error = self.run_imap({"INBOX": []}, {"INBOX": 0}, quota="512k")
+        self.assertIsNone(error)
+        with open(lab.LAB + "/imap/dovecot.conf") as f:
+            conf = f.read()
+        self.assertTrue(conf.endswith(
+            "log_path = /dev/stderr\n"
+            "mail_plugins {\n  quota = yes\n}\nprotocol imap {\n  mail_plugins {\n    imap_quota = yes\n  }\n}\n"
+            "quota \"User quota\" {\n  storage_size = 512k\n}\n"), conf)
+
+    def test_start_imap_without_quota_sets_none(self):
+        self.run_imap({"INBOX": []}, {"INBOX": 0})
+        with open(lab.LAB + "/imap/dovecot.conf") as f:
+            self.assertNotIn("quota", f.read())
 
     def test_start_imap_fails_with_the_end_of_its_log_when_the_server_never_answers(self):
         self.put(lab.LOGS + "/imap.log", "socat: bind: Address already in use\n")
