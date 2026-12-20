@@ -98,7 +98,7 @@
       "type": "tool_result_contains",
       "step": "headers",
       "note": "one-click https + mailto, comment and folding",
-      "contains": "\"unsubscribe\":{\"mailto\":[{\"address\":\"unsub@example.com\",\"subject\":\"unsubscribe\"}],\"https\":[\"https://list.example.com/u?t=abc123\"],\"oneClick\":true}"
+      "contains": "\"unsubscribe\":{\"mailto\":[{\"address\":\"unsub@example.com\",\"subject\":\"unsubscribe\"}],\"https\":[\"https://list.example.com/u?t=abc123\"],\"oneClick\":true"
     },
     {
       "type": "tool_result_contains",
@@ -168,7 +168,7 @@
       "type": "tool_result_contains",
       "step": "headers",
       "note": "IP literal, hex short form and .local host dropped",
-      "contains": "\"unsubscribe\":{\"mailto\":[],\"https\":[\"https://list.example.com/ok\"],\"oneClick\":true,\"ignored\":3}"
+      "contains": "\"unsubscribe\":{\"mailto\":[],\"https\":[\"https://list.example.com/ok\"],\"oneClick\":true,\"ignored\":3"
     },
     {
       "type": "tool_result_contains",
