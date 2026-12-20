@@ -10,7 +10,7 @@
 # Base images are pinned by digest (update them deliberately, e.g. through Dependabot).
 
 # --- Stage 1: the mailpit binary (SMTP + POP3 + HTTP API), copied from the official image.
-FROM axllent/mailpit:v1.34.1@sha256:1c0beb8db617aa61841cfcbb166529a6c246f606059038e3b0bf08d609fbfb3d AS mailpit
+FROM axllent/mailpit:v1.35.0@sha256:e8e223dffcee725fc0e54371980e4c640a8994bcc38426a381f71988ef0749ec AS mailpit
 
 # --- Stage 2: Debian with apt over https://. The slim image fetches packages from http:// sources and has no CA
 # certificates for https://; the CA bundle of the mailpit image (pinned above), named to apt (CAInfo), lets apt use
