@@ -161,8 +161,7 @@
       "type": "tool_result_contains",
       "step": "d1",
       "contains": "\"oneClickDkim\":{\"verified\":true,\"domain\":\"news.example.com\",\"authservId\":\"mx.example.net\"}",
-      "note": "pass for the domain of a signature that covers both headers",
-      "xfail": "Until the release after 0.29.0: getMessages headersOnly reports oneClickDkim next to oneClick."
+      "note": "pass for the domain of a signature that covers both headers"
     },
     {
       "type": "tool_result_contains",
@@ -174,36 +173,31 @@
       "type": "tool_result_contains",
       "step": "d2",
       "contains": "\"oneClickDkim\":{\"verified\":false,\"reason\":\"no Authentication-Results\"}",
-      "note": "a signature nobody checked",
-      "xfail": "Until the release after 0.29.0: getMessages headersOnly reports oneClickDkim next to oneClick."
+      "note": "a signature nobody checked"
     },
     {
       "type": "tool_result_contains",
       "step": "d3",
       "contains": "\"oneClickDkim\":{\"verified\":false,\"reason\":\"no passing DKIM result\",\"authservId\":\"mx.example.net\"}",
-      "note": "DKIM failed",
-      "xfail": "Until the release after 0.29.0: getMessages headersOnly reports oneClickDkim next to oneClick."
+      "note": "DKIM failed"
     },
     {
       "type": "tool_result_contains",
       "step": "d4",
       "contains": "\"oneClickDkim\":{\"verified\":false,\"reason\":\"signature does not cover List-Unsubscribe and List-Unsubscribe-Post\",\"authservId\":\"mx.example.net\"}",
-      "note": "the passing signature leaves both headers out",
-      "xfail": "Until the release after 0.29.0: getMessages headersOnly reports oneClickDkim next to oneClick."
+      "note": "the passing signature leaves both headers out"
     },
     {
       "type": "tool_result_contains",
       "step": "d5",
       "contains": "\"oneClickDkim\":{\"verified\":false,\"reason\":\"signature does not cover List-Unsubscribe and List-Unsubscribe-Post\",\"authservId\":\"mx.example.net\"}",
-      "note": "the covering signature is another domain's, which did not pass",
-      "xfail": "Until the release after 0.29.0: getMessages headersOnly reports oneClickDkim next to oneClick."
+      "note": "the covering signature is another domain's, which did not pass"
     },
     {
       "type": "tool_result_contains",
       "step": "d6",
       "contains": "\"oneClickDkim\":{\"verified\":false,\"reason\":\"no passing DKIM result\",\"authservId\":\"mx.example.net\"}",
-      "note": "only the topmost Authentication-Results counts: a pass lower down may be the sender's",
-      "xfail": "Until the release after 0.29.0: getMessages headersOnly reports oneClickDkim next to oneClick."
+      "note": "only the topmost Authentication-Results counts: a pass lower down may be the sender's"
     },
     {
       "type": "tool_ok",
@@ -226,8 +220,7 @@
       "type": "tool_result_contains",
       "step": "d1",
       "contains": "\"verified\":true",
-      "note": "never verified but for d1",
-      "xfail": "Until the release after 0.29.0: getMessages headersOnly reports oneClickDkim next to oneClick."
+      "note": "never verified but for d1"
     },
     {
       "type": "tool_result_contains",
