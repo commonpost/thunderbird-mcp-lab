@@ -99,14 +99,12 @@
     {
       "type": "tool_result_contains",
       "step": "inbox",
-      "contains": "\"quota\":[{\"root\":\"User quota\",\"resource\":\"STORAGE\"",
-      "xfail": "Until the release after 0.29.0: listFolders returns the IMAP quota of a folder."
+      "contains": "\"quota\":[{\"root\":\"User quota\",\"resource\":\"STORAGE\""
     },
     {
       "type": "tool_result_contains",
       "step": "inbox",
       "contains": "\"limit\":1024,\"unit\":\"KiB\",\"percent\":0",
-      "xfail": "Until the release after 0.29.0: listFolders returns the IMAP quota of a folder.",
       "note": "1 MiB is 1024 KiB; two short messages are well under 1 % of it."
     },
     {
@@ -118,7 +116,6 @@
       "type": "tool_result_contains",
       "step": "archive-opened",
       "contains": "\"quota\":[{\"root\":\"User quota\",\"resource\":\"STORAGE\"",
-      "xfail": "Until the release after 0.29.0: listFolders returns the IMAP quota of a folder.",
       "note": "refresh opened the folder: Thunderbird asked the server for its quota."
     },
     {
@@ -126,7 +123,6 @@
       "step": "account",
       "contains": "\"quota\":[{\"root\":\"User quota\",\"resource\":\"STORAGE\"",
       "equals": 2,
-      "xfail": "Until the release after 0.29.0: listFolders returns the IMAP quota of a folder.",
       "note": "Inbox and Archive, not Trash, which nothing opened: one quota root covers the account and repeats on its folders."
     },
     {
